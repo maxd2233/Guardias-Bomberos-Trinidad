@@ -6,11 +6,11 @@ export default function TableroLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-full flex-col">
+    <div className="flex min-h-full flex-col bg-bg text-ink">
       <Header />
       <main className="flex-1">{children}</main>
-      <footer className="no-print pb-4 pt-8 text-center text-xs text-ink-muted/50">
-        MaxP02 - Vercel
+      <footer className="no-print pb-8 pt-12 text-center font-mono text-[12px] uppercase tracking-widest text-ink-faint">
+        Bomberos Voluntarios La Trinidad · Tucumán
       </footer>
     </div>
   );

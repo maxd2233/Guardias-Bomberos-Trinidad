@@ -2,39 +2,58 @@
 
 /* ============================================================
    Sistema de diseño — Bomberos Voluntarios La Trinidad
-   Tokens de color (variables CSS) y tipografía (Tailwind v4 @theme)
+   Paleta premium luminosa, limpia e institucional
    ============================================================ */
 
 :root {
-  /* Fondo general: blanco grisáceo frío tipo pared de cuartel */
-  --color-bg: #edefec;
-  /* Tarjetas y tablero */
+  /* Fondo general: limpio, moderno, con tinte arquitectónico */
+  --color-bg: #f2f5f3;
+  --color-bg-subtle: #e9ecea;
+  
+  /* Superficies y tarjetas */
   --color-surface: #ffffff;
-  /* Texto principal: casi negro con tinte verdoso */
-  --color-ink: #1c2321;
-  /* Rojo bombero: CTAs primarios, acentos, "Anotarme" */
+  --color-surface-hover: #fafbfa;
+  
+  /* Tipografía */
+  --color-ink: #141a18;
+  --color-ink-muted: #586660;
+  --color-ink-faint: #889690;
+  
+  /* Rojo bombero institucional */
   --color-fire: #c8102e;
-  /* Rojo bombero en hover/activo */
   --color-fire-dark: #a30d25;
-  /* Latón: SOLO "confirmado"/asignado, nunca decorativo genérico */
-  --color-brass: #a9823e;
-  /* Ámbar: SOLO "guardia activa ahora" y alertas */
-  --color-alarm: #e8a33d;
-  /* Neutros derivados de la paleta (bordes, texto secundario) */
-  --color-line: #d9deda;
-  --color-ink-muted: #56615c;
+  --color-fire-light: #fdf2f4;
+  --color-fire-border: rgba(200, 16, 46, 0.20);
+  
+  /* Latón / Oro — Mi turno y confirmaciones */
+  --color-brass: #96702e;
+  --color-brass-light: #fbf7ee;
+  --color-brass-border: rgba(150, 112, 46, 0.25);
+  
+  /* Ámbar — En servicio ahora y alertas */
+  --color-alarm: #c2690b;
+  --color-alarm-light: #fff7eb;
+  --color-alarm-border: rgba(194, 105, 11, 0.25);
+  
+  /* Líneas y bordes */
+  --color-line: #dbe1dd;
+  --color-line-subtle: #e8ede9;
 }
 
 @theme inline {
   --color-bg: var(--color-bg);
+  --color-bg-subtle: var(--color-bg-subtle);
   --color-surface: var(--color-surface);
+  --color-surface-hover: var(--color-surface-hover);
   --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
   --color-fire: var(--color-fire);
   --color-fire-dark: var(--color-fire-dark);
+  --color-fire-light: var(--color-fire-light);
   --color-brass: var(--color-brass);
   --color-alarm: var(--color-alarm);
   --color-line: var(--color-line);
-  --color-ink-muted: var(--color-ink-muted);
 
   --font-sans: var(--font-source-sans);
   --font-display: var(--font-oswald);
@@ -50,12 +69,11 @@
     background-color: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-source-sans), system-ui, sans-serif;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Foco visible por teclado en toda la app: anillo rojo con offset */
   :focus-visible {
     outline: 2px solid var(--color-fire);
     outline-offset: 2px;
@@ -63,23 +81,82 @@
 
   ::selection {
     background-color: var(--color-fire);
-    color: var(--color-surface);
+    color: #ffffff;
   }
 }
 
 @layer components {
-  /* Encabezados de turno, títulos de día, números: Oswald en mayúsculas,
-     con tracking amplio, como la numeración de un camión de bomberos */
   .heading-display {
     font-family: var(--font-oswald), sans-serif;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     font-weight: 600;
+  }
+
+  /* Glassmorphism claro para header */
+  .glass-header {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 1px 3px rgba(20, 26, 24, 0.04), 0 4px 12px rgba(20, 26, 24, 0.02);
+  }
+
+  /* Tarjeta premium con elevación limpia */
+  .card-premium {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(20, 26, 24, 0.04), 0 4px 16px rgba(20, 26, 24, 0.03);
+    position: relative;
+    overflow: hidden;
   }
 }
 
-/* Respeto por prefers-reduced-motion: sin animaciones ni transiciones
-   perceptibles para quienes las desactivan */
+/* ── ANIMACIONES ─────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.75); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-5px); }
+  30%       { transform: translateX(4px); }
+  45%       { transform: translateX(-3px); }
+  60%       { transform: translateX(2px); }
+  75%       { transform: translateX(-1px); }
+}
+
+@layer utilities {
+  .animate-fade-in    { animation: fade-in 0.4s ease both; }
+  .animate-slide-up   { animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .animate-slide-down { animation: slide-down 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .animate-scale-in   { animation: scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .animate-pulse-dot  { animation: pulse-dot 2s ease-in-out infinite; }
+  .animate-shake      { animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -93,13 +170,7 @@
 
 /* ============================================================
    Impresión — Planilla de guardias (A4 horizontal)
-   En pantalla la planilla está oculta; al imprimir se oculta todo
-   el tablero interactivo y solo sale la planilla en blanco y negro.
-   Hay dos variantes:
-     - .planilla-semana  : 7 días (semana actual) — grande y legible
-     - .planilla-compacta: 14 días (todo) — fuente chica para una sola hoja
    ============================================================ */
-
 .print-only {
   display: none;
 }
@@ -115,12 +186,10 @@
     background: #ffffff !important;
   }
 
-  /* Tablero interactivo, header, menú, botones: no salen en la hoja */
   .no-print {
     display: none !important;
   }
 
-  /* Solo se imprime la planilla */
   .print-only {
     display: block !important;
   }
@@ -202,7 +271,6 @@
     page-break-inside: avoid;
   }
 
-  /* Variante: 7 días (semana) — tipografía grande y cómoda */
   .planilla-semana {
     font-size: 11pt;
   }
@@ -240,7 +308,6 @@
     line-height: 1.2;
   }
 
-  /* Variante: 14 días (todo) — fuente chica para que entre en una hoja */
   .planilla-compacta {
     font-size: 8pt;
   }

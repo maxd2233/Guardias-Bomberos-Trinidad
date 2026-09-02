@@ -39,20 +39,28 @@ export function Modal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
+      {/* Backdrop con blur */}
       <div
-        className="absolute inset-0 bg-ink/50"
+        className="absolute inset-0 bg-ink/40 backdrop-blur-sm animate-fade-in"
         onClick={pending ? undefined : onClose}
         aria-hidden
       />
+
       <div className="flex min-h-full items-center justify-center p-4">
         <div
           role="dialog"
           aria-modal="true"
           aria-label={title}
-          className="relative w-full max-w-md rounded-[10px] border-t-4 border-fire bg-surface p-5 shadow-[0_8px_30px_rgba(28,35,33,0.25)] sm:p-6"
+          className="relative w-full max-w-md rounded-2xl border-t-4 border-fire bg-surface p-5 shadow-[0_12px_40px_rgba(20,26,24,0.18)] sm:p-6 animate-scale-in"
         >
-          <h2 className="heading-display text-xl">{title}</h2>
-          <div className="mt-3 text-[17px] leading-relaxed">{children}</div>
+          <h2 className="heading-display text-xl text-ink">
+            {title}
+          </h2>
+
+          <div className="mt-3 text-[16px] leading-relaxed text-ink">
+            {children}
+          </div>
+
           {confirmLabel && onConfirm ? (
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <Button variant="secondary" onClick={onClose} disabled={pending}>

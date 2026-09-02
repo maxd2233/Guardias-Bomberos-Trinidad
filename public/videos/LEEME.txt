@@ -1,0 +1,8 @@
+# Carpeta de Videos
+
+Colocá aquí el archivo de video para el fondo del login:
+`firefighters-login.mp4`
+
+Ruta completa:
+`public/videos/firefighters-login.mp4`
+

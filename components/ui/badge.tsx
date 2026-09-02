@@ -8,17 +8,17 @@ type BadgeProps = {
 };
 
 const toneClasses: Record<Cargo, string> = {
-  "Oficial Principal": "border-fire/40 bg-fire/10 text-fire",
-  "Oficial Ayudante": "border-ink bg-ink text-surface",
-  Cabo: "border-ink-muted/40 bg-ink-muted/10 text-ink-muted",
-  Bombero: "border-ink/30 bg-surface text-ink",
-  Aspirante: "border-line bg-bg text-ink-muted",
+  "Oficial Principal": "border-fire/40 bg-fire-light text-fire-dark font-bold",
+  "Oficial Ayudante": "border-ink/60 bg-ink text-surface font-semibold",
+  Cabo: "border-brass/40 bg-brass-light text-brass font-bold",
+  Bombero: "border-line bg-surface text-ink-muted",
+  Aspirante: "border-line bg-bg-subtle/70 text-ink-muted",
 };
 
 export function Badge({ cargo, className = "" }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-0.5 text-[15px] font-semibold leading-tight ${toneClasses[cargo]} ${className}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12px] font-semibold leading-tight tracking-wide ${toneClasses[cargo]} ${className}`}
     >
       {cargo}
     </span>
