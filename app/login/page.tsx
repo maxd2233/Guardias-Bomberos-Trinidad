@@ -177,6 +177,9 @@ export default async function LoginPage() {
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#889690]">
           Bomberos Voluntarios La Trinidad · Cuartel N° 1 · Tucumán, Argentina
         </p>
+        <p className="mt-1.5 font-mono text-[10px] tracking-[0.14em] text-[#889690]/75">
+          Desarrollador: Maxi Palomino | TUP
+        </p>
       </footer>
     </div>
   );
